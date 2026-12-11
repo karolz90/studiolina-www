@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KGEE62H60R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KGEE62H60R');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- v2: wersja robocza, usuń noindex przy wdrożeniu -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="studiolina, projektowanie wnętrz Wrocław. Projektuję mieszkania i domy, w których dobrze się mieszka. Architektka z 10-letnim międzynarodowym doświadczeniem.">
+  <meta name="theme-color" content="#f5f2ec">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>studiolina | projektowanie wnętrz Wrocław</title>
+
+  <!-- Open Graph (podgląd linku na LinkedIn, FB, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studiolina.pl">
+  <meta property="og:title" content="studiolina | projektowanie wnętrz Wrocław">
+  <meta property="og:description" content="Projektuję mieszkania i domy, w których dobrze się mieszka. Architektka z 10-letnim międzynarodowym doświadczeniem.">
+  <meta property="og:image" content="https://studiolina.pl/assets/hero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="studiolina">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="studiolina | projektowanie wnętrz Wrocław">
+  <meta name="twitter:description" content="Projektuję mieszkania i domy, w których dobrze się mieszka.">
+  <meta name="twitter:image" content="https://studiolina.pl/assets/hero.jpg">
+
+  <script>
+    // klasa .js włącza stany początkowe animacji (bez JS wszystko jest widoczne)
+    document.documentElement.classList.add('js');
+    // pełne "otwarcie" hero tylko przy pierwszym wejściu w sesji
+    try {
+      if (!sessionStorage.getItem('sl-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        sessionStorage.setItem('sl-intro', '1');
+      }
+    } catch (e) {}
+    // bezpiecznik: jeśli main.js się nie wczyta, pokaż wszystko bez animacji
+    setTimeout(function () { if (!window.__slReady) document.documentElement.classList.remove('js', 'intro'); }, 3000);
+  </script>
+
+  <link rel="preload" href="../assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/hero.jpg" as="image" media="(min-width: 641px)">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "selector_matches": "a.work" }, "eagerness": "moderate" }] }
+  </script>
+</head>
+<body class="page-home">
+
+  <a class="skip" href="#proces">przejdź do treści</a>
+
+  <!-- NAV -->
+  <header class="nav" data-nav>
+    <a href="#" class="nav__logo" aria-label="studiolina, strona główna">studiolina.</a>
+    <nav class="nav__links" id="menu" aria-label="Główna nawigacja">
+      <a href="#projekty"><span>projekty</span></a>
+      <a href="#cennik"><span>cennik</span></a>
+      <a href="#studio"><span>studio</span></a>
+      <a href="blog.html"><span>blog</span></a>
+      <a href="#kontakt"><span>kontakt</span></a>
+      <div class="nav__menu-foot">
+        <a href="mailto:karolina@studiolina.pl">karolina@studiolina.pl</a>
+        <a href="tel:+48690303701">+48 690 303 701</a>
+      </div>
+    </nav>
+    <button class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Realizacje studioliny">
+      <div class="hero__frame">
+        <div class="hero__slides" data-hero-parallax>
+          <figure class="hero__slide is-active" data-label="mieszkanie wuwa">
+            <picture>
+              <source media="(max-width: 640px)" srcset="../assets/hero_mobile.jpg">
+              <img src="../assets/hero.jpg" alt="Projekt wnętrza, mieszkanie WUWA we Wrocławiu" class="hero__img" fetchpriority="high">
+            </picture>
+          </figure>
+          <figure class="hero__slide hero__slide--bottom" data-label="mieszkanie katowicka">
+            <picture>
+              <img data-src="../assets/hero_2.jpg" alt="Projekt wnętrza, mieszkanie Katowicka we Wrocławiu" class="hero__img">
+            </picture>
+          </figure>
+          <figure class="hero__slide" data-label="mieszkanie biskupin">
+            <picture>
+              <source media="(max-width: 640px)" data-srcset="../assets/biskupin_4_mobile.jpg">
+              <img data-src="../assets/biskupin/biskupin_4.jpg" alt="Projekt wnętrza, mieszkanie Biskupin we Wrocławiu" class="hero__img">
+            </picture>
+          </figure>
+          <!-- kolejny slajd: dodaj <figure class="hero__slide" data-label="...">, przełącznik dorobi się sam -->
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">Studio projektowania wnętrz · Wrocław</p>
+        <h1 class="hero__title" data-split>Projekty wnętrz – <br class="br-d">funkcjonalne i z charakterem, <br class="br-d">dopasowane do Ciebie.</h1>
+        <div class="hero__actions">
+          <a href="#projekty" class="hero__cta"><span>Zobacz projekty</span><span class="hero__cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero__switch" role="group" aria-label="Zmień zdjęcie"></div>
+    </section>
+
+    <!-- PROCES -->
+    <section id="proces" class="section section--pigeon">
+      <div class="container proces">
+        <div class="proces__main">
+          <h2 class="section__title" data-split>proces projektowy</h2>
+
+          <ol class="steps">
+            <li class="step" data-reveal="step" style="--d:0s">
+              <span class="step__num" aria-hidden="true"><span>1</span></span>
+              <div>
+                <h3 class="step__name">Poznajemy się</h3>
+                <p>Wstępna konsultacja, inwentaryzacja, wywiad, brief.<br>Razem ustalamy, czego potrzebujesz.</p>
+                <p class="step__time">~2 tygodnie</p>
+              </div>
+            </li>
+            <li class="step" data-reveal="step" style="--d:.14s">
+              <span class="step__num" aria-hidden="true"><span>2</span></span>
+              <div>
+                <h3 class="step__name">Projektuję</h3>
+                <p>Moodboard, układ funkcjonalny, model 3D, wizualizacje.<br>Dwie rundy poprawek w cenie.</p>
+                <p class="step__time">~4–6 tygodni</p>
+              </div>
+            </li>
+            <li class="step" data-reveal="step" style="--d:.28s">
+              <span class="step__num" aria-hidden="true"><span>3</span></span>
+              <div>
+                <h3 class="step__name">Przygotowuję dokumentację pod ekipę</h3>
+                <p>Rysunki techniczne, detale dla stolarza, lista materiałów z cenami i linkami. Wszystko w PDF, gotowe dla ekipy.</p>
+                <p class="step__time">~4–6 tygodni</p>
+              </div>
+            </li>
+            <li class="step" data-reveal="step" style="--d:.42s">
+              <span class="step__num" aria-hidden="true"><span>4</span></span>
+              <div>
+                <h3 class="step__name">Nadzoruję remont</h3>
+                <p>Jeśli zależy Ci na maksymalnym wsparciu, koordynuję prace budowlane, reaguję na problemy i upewniam się, że realizacja jest zgodna z dokumentacją.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="proces__cta" data-reveal="fade">
+            <a href="mailto:karolina@studiolina.pl" class="btn btn--primary"><span>napisz do mnie</span></a>
+            <a href="#cennik" class="proces__more"><span>zobacz cennik</span><span class="proces__more-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="proces__photo media" data-reveal="media">
+          <img src="../assets/process.jpg" alt="Szkicownik z odręcznymi rysunkami projektowymi, proces pracy studioliny" loading="lazy" data-parallax="0.08">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section id="projekty" class="section">
+      <div class="container">
+        <h2 class="section__title section__title--ink" data-split>wybrane projekty</h2>
+
+        <div class="works">
+          <a href="projekt-katowicka.html" class="work" data-project="katowicka">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/01_mieszkanie_katowicka_mobile.jpg" alt="Mieszkanie Katowicka, salon z różową sofą" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">mieszkanie katowicka</h3>
+              <span class="work__area">42 m²</span>
+              <p class="work__meta">Wrocław, 2023</p>
+            </div>
+          </a>
+          <a href="projekt-biskupin.html" class="work" data-project="biskupin">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/02_wille_biskupin_mobile.jpg" alt="Mieszkanie Biskupin, kuchnia z niebieskimi płytkami" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">mieszkanie biskupin</h3>
+              <span class="work__area">56 m²</span>
+              <p class="work__meta">Wrocław, 2026</p>
+            </div>
+          </a>
+          <a href="projekt-wuwa.html" class="work" data-project="wuwa">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/03_mieszkanie_wuwa_mobile.jpg" alt="Mieszkanie WUWA, kuchnia ze sklejki z czerwoną wyspą" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">mieszkanie wuwa</h3>
+              <span class="work__area">60 m²</span>
+              <p class="work__meta">Wrocław, 2026</p>
+            </div>
+          </a>
+          <a href="projekt-rathbone.html" class="work" data-project="rathbone">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/04_biuro_londyn_mobile.jpg" alt="Biuro 20 Rathbone Place w Londynie, recepcja" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">biuro rathbone</h3>
+              <p class="work__meta">Londyn, 2020</p>
+            </div>
+          </a>
+          <a href="projekt-gdynia.html" class="work" data-project="gdynia">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/05_apartament_gdynia_mobile.jpg" alt="Apartament Gdynia, aneks z czarną ścianą" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">apartament gdynia</h3>
+              <p class="work__meta">Gdynia, 2015</p>
+            </div>
+          </a>
+          <a href="projekt-antresola.html" class="work" data-project="antresola">
+            <div class="work__media media" data-reveal="media">
+              <img src="../assets/06_projekt_antersoli_mobile.jpg" alt="Antresola, czarna kurtyna i czerwony fotel" loading="lazy">
+            </div>
+            <div class="work__cap">
+              <span class="work__rule" aria-hidden="true"></span>
+              <h3 class="work__name">projekt antresoli</h3>
+              <p class="work__meta">Wrocław, 2025</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section id="opinie" class="section section--pigeon">
+      <div class="container">
+        <h2 class="section__title" data-split>opinie</h2>
+
+        <div class="quotes" data-quotes aria-roledescription="karuzela" aria-label="Opinie klientów">
+          <div class="quotes__track" aria-live="polite">
+            <blockquote class="quote is-active">
+              <p class="quote__text">„Karolina jest profesjonalistką w każdym calu. Rzadko zdarzają się fachowcy, którzy potrafią słuchać tak dobrze jak ona. Jej zaangażowanie pomogło wielokrotnie rozładować atmosferę przy stresującym remoncie. Bardzo polecam!”</p>
+              <footer class="quote__author">BM</footer>
+            </blockquote>
+            <blockquote class="quote">
+              <p class="quote__text">„Na każdym etapie czułam, że moje potrzeby są dobrze rozumiane. O niektórych rozwiązaniach Karoliny nawet bym wcześniej nie pomyślała, widać od razu, że zna się na temacie. I co najważniejsze, wszystko na czas. Polecam!”</p>
+              <footer class="quote__author">Karolina</footer>
+            </blockquote>
+            <blockquote class="quote">
+              <p class="quote__text">„Zmysł estetyki i minimalizmu, o który mi chodziło, został spełniony totalnie! Możliwość oglądania finalnych wersji w dwóch opcjach nie zdarza się często. I teraz mieszka się lepiej.”</p>
+              <footer class="quote__author">Paweł</footer>
+            </blockquote>
+            <blockquote class="quote">
+              <p class="quote__text">„Jestem absolutnie zachwycona współpracą! Projekt idealnie trafił w moje gusta i potrzeby. Po realizacji mieszkanie wygląda obłędnie! Świetny kontakt, zdecydowanie polecam!”</p>
+              <footer class="quote__author">Teresa</footer>
+            </blockquote>
+            <blockquote class="quote">
+              <p class="quote__text">„Myślałem, że w moim mieszkaniu nie da się już nic zrobić i na zawsze pozostanie nijakie, ale dzięki studiolinie moje cztery kąty zyskały nową jakość. Polecam z czystym sumieniem.”</p>
+              <footer class="quote__author">Bartosz</footer>
+            </blockquote>
+            <blockquote class="quote">
+              <p class="quote__text">„Świetnie mi się współpracowało z Karoliną. Mój salon uzyskał piękną duszę. Karolina dopasowała styl, który mi odpowiadał, budżet i funkcjonalność. Jestem bardzo zadowolona i szczerze polecam!”</p>
+              <footer class="quote__author">Monika</footer>
+            </blockquote>
+          </div>
+
+          <div class="quotes__bar">
+            <div class="quotes__nav">
+              <button class="quotes__arrow" data-dir="-1" aria-label="Poprzednia opinia">
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M21 6H1.5M6.5 1 1.5 6l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="quotes__count"><span data-quote-index>1</span> / <span data-quote-total>6</span></span>
+              <button class="quotes__arrow" data-dir="1" aria-label="Następna opinia">
+                <svg width="22" height="12" viewBox="0 0 22 12" fill="none" aria-hidden="true"><path d="M1 6h19.5M15.5 1l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <a class="quotes__source link" href="https://www.oferteo.pl/studiolina/firma/7150575" target="_blank" rel="noopener">5.0 ★, 12 opinii na Oferteo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK -->
+    <section id="cennik" class="section">
+      <div class="container">
+        <h2 class="section__title section__title--ink" data-split>cennik</h2>
+
+        <div class="plans">
+          <article class="plan" data-reveal="plan" style="--d:0s">
+            <p class="plan__tier">Pakiet 1</p>
+            <h3 class="plan__name">Projekt koncepcyjny</h3>
+            <p class="plan__price"><span class="plan__from">od</span> 150 <span class="plan__unit">pln/m²</span></p>
+            <ul class="plan__list">
+              <li>inwentaryzacja i brief</li>
+              <li>moodboard</li>
+              <li>układ funkcjonalny</li>
+              <li>model 3D</li>
+              <li>wizualizacje</li>
+              <li>2 rundy poprawek</li>
+            </ul>
+          </article>
+
+          <article class="plan" data-reveal="plan" style="--d:.12s">
+            <p class="plan__tier">Pakiet 2</p>
+            <h3 class="plan__name">Projekt koncepcyjny + wykonawczy</h3>
+            <p class="plan__price"><span class="plan__from">od</span> 200 <span class="plan__unit">pln/m²</span></p>
+            <ul class="plan__list">
+              <li>wszystko z Pakietu 1 +</li>
+              <li>rysunki techniczne (elewacje, plany, projekt elektryki, hydrauliki)</li>
+              <li>detale zabudowy meblowej</li>
+              <li>lista materiałów i elementów wyposażenia z cenami i linkami</li>
+              <li>1 wspólne wyjście do showroomów (dobór materiałów na żywo)</li>
+            </ul>
+          </article>
+
+          <article class="plan" data-reveal="plan" style="--d:.24s">
+            <p class="plan__tier">Pakiet 3</p>
+            <h3 class="plan__name">Pełen projekt + nadzór autorski</h3>
+            <p class="plan__price"><span class="plan__from">od</span> 250 <span class="plan__unit">pln/m²</span></p>
+            <ul class="plan__list">
+              <li>wszystko z Pakietu 2 +</li>
+              <li>drugie wyjście do showroomów (razem 2)</li>
+              <li>do 5 wizyt na budowie</li>
+              <li>koordynacja mailowa</li>
+              <li>kontakt telefoniczny z wykonawcami</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cta-row" data-reveal="fade">
+          <a href="mailto:karolina@studiolina.pl?subject=Zapytanie%20o%20ofert%C4%99%20projektu%20wn%C4%99trza&amp;body=Cze%C5%9B%C4%87%20Karolino%2C%0D%0A%0D%0Achcia%C5%82(a)bym%20otrzyma%C4%87%20ofert%C4%99%20na%20projekt%20wn%C4%99trza.%20Poni%C5%BCej%20kilka%20szczeg%C3%B3%C5%82%C3%B3w%3A%0D%0A%0D%0A-%20Lokalizacja%20%2F%20czy%20projekt%20online%3A%0D%0A-%20Rodzaj%20nieruchomo%C5%9Bci%20(mieszkanie%20%2F%20dom)%20i%20metra%C5%BC%3A%0D%0A-%20Stan%20(deweloperski%20%2F%20rynek%20wt%C3%B3rny%20%2F%20remont)%3A%0D%0A-%20Zakres%20projektu%20(koncepcja%20%2F%20wykonawczy%20%2F%20nadz%C3%B3r%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0A-%20Planowany%20termin%20rozpocz%C4%99cia%20prac%20budowlanych%3A%0D%0A%0D%0APozdrawiam%2C" class="btn btn--primary"><span>napisz, jeśli chcesz otrzymać ofertę</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- O STUDIOLINIE -->
+    <section id="studio" class="section section--pigeon">
+      <div class="container about">
+        <h2 class="section__title about__title" data-split>o studiolinie</h2>
+        <figure class="about__photo media" data-reveal="media">
+          <img src="../assets/about_foto.jpg" alt="Karolina Gawlik, architektka wnętrz, na czerwonym fotelu" loading="lazy" data-parallax="0.06">
+        </figure>
+        <div class="about__text">
+          <p data-reveal="fade">Jestem Karolina, założycielka studioliny. Z wykształcenia architektka. Ukończyłam z wyróżnieniem Wydział Architektury Politechniki Wrocławskiej. Potem zdobywałam doświadczenie w europejskich pracowniach: 3XN w Kopenhadze, CoveBurgess w Londynie i XML w Amsterdamie. Mam też doświadczenie komercyjne w projektowaniu przestrzeni biurowych i gastronomicznych.</p>
+          <p data-reveal="fade" style="--d:.1s">W studiolinie wykorzystuję to doświadczenie, tworząc wnętrza, które mają charakter, maksymalnie wykorzystują przestrzeń, a przede wszystkim skupiają się na człowieku. Projektuję tak, żeby dobrze Ci się mieszkało w przestrzeni, która jest naprawdę Twoja: wyjątkowa, skrojona pod potrzeby i styl życia, a nie jest estetyczną kopią kolejnego obrazka z Pinteresta.</p>
+          <p data-reveal="fade" style="--d:.2s">Jeśli chcesz nawiązać współpracę, umów się na bezpłatną konsultację albo napisz bezpośrednio: <a class="link" href="mailto:karolina@studiolina.pl">karolina@studiolina.pl</a>. Odpisuję w ciągu 48h.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- KONTAKT / FOOTER -->
+  <footer id="kontakt" class="footer" data-footer>
+    <div class="container footer__grid">
+      <div class="footer__info">
+        <p class="footer__row"><a class="footer__item" href="tel:+48690303701" aria-label="Zadzwoń: +48 690 303 701"><!-- ikona: Lucide (ISC) --><svg class="footer__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+48 690 303 701</span></a> <span class="footer__note">(także WhatsApp)</span></p>
+        <p class="footer__row"><a class="footer__item" href="mailto:karolina@studiolina.pl" aria-label="Napisz: karolina@studiolina.pl"><!-- ikona: Lucide (ISC) --><svg class="footer__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>karolina@studiolina.pl</span></a></p>
+        <p class="footer__row"><a class="footer__item" href="https://instagram.com/studiolina.pl" target="_blank" rel="noopener" aria-label="Instagram: @studiolina.pl"><!-- ikona: Lucide (ISC) --><svg class="footer__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>@studiolina.pl</span></a></p>
+      </div>
+      <div class="footer__side">
+        <p class="footer__location">WROCŁAW / ONLINE</p>
+        <p class="footer__lang">also available in English</p>
+        <p class="footer__copy">© studiolina 2026</p>
+      </div>
+    </div>
+    <p class="footer__logo" aria-hidden="true" data-letters>studiolina.</p>
+  </footer>
+
+</body>
+</html>
