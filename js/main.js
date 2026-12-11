@@ -237,9 +237,6 @@
       });
     });
 
-    // łańcuch wymiarowy
-    $$('[data-chain]').forEach(function (c) { watch(c); });
-
     // metryczka projektu
     $$('.titleblock').forEach(function (tb) {
       $$('.titleblock__cell', tb).forEach(function (c, i) { c.style.setProperty('--i', i); });
@@ -261,18 +258,6 @@
     }
 
     onScroll();
-  });
-
-  /* ---------- proces: krok <-> odcinek łańcucha ---------- */
-  $$('.step[data-step]').forEach(function (step) {
-    var seg = $('.chain__seg[data-seg="' + step.getAttribute('data-step') + '"]');
-    if (!seg) return;
-    var on = function () { step.classList.add('is-hot'); seg.classList.add('is-hot'); };
-    var off = function () { step.classList.remove('is-hot'); seg.classList.remove('is-hot'); };
-    step.addEventListener('mouseenter', on);
-    step.addEventListener('mouseleave', off);
-    seg.addEventListener('mouseenter', on);
-    seg.addEventListener('mouseleave', off);
   });
 
   /* ---------- HERO ---------- */
